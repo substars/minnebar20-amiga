@@ -1,6 +1,20 @@
         SECTION code,CODE
 
 start:
+        ; Release display from OS before taking over hardware
+        move.l  4.w,a6
+        lea     gfxname(pc),a1
+        moveq   #0,d0
+        jsr     -552(a6)            ; OpenLibrary("graphics.library", 0)
+        tst.l   d0
+        beq.s   .takeover           ; bare metal — skip straight to hardware
+        move.l  d0,a6
+        sub.l   a1,a1
+        jsr     -222(a6)            ; LoadView(NULL)
+        jsr     -270(a6)            ; WaitTOF
+        jsr     -270(a6)            ; WaitTOF
+
+.takeover:
         ; Take over the hardware - disable OS
         move.w  #$7fff,$dff09a     ; disable all interrupts (INTENA)
         move.w  #$7fff,$dff096     ; disable all DMA (DMACON)
@@ -24,6 +38,10 @@ start:
         ; Hang forever - Copper does all the work
 .loop:
         bra.s   .loop
+
+gfxname:
+        dc.b    "graphics.library",0
+        EVEN
 
         SECTION data,DATA_C
 
