@@ -1,12 +1,13 @@
         SECTION code,CODE
 
 start:
-        ; Release display from OS before taking over hardware
         move.l  4.w,a6
+        jsr     -132(a6)            ; Forbid() — disable task switching
+
+        ; Release display from OS before taking over hardware
         lea     gfxname(pc),a1
         moveq   #0,d0
         jsr     -552(a6)            ; OpenLibrary("graphics.library", 0)
-        tst.l   d0
         beq.s   .takeover           ; bare metal — skip straight to hardware
         move.l  d0,a6
         sub.l   a1,a1
@@ -15,8 +16,7 @@ start:
         jsr     -270(a6)            ; WaitTOF
 
 .takeover:
-        ; Take over the hardware - disable OS
-        move.w  #$7fff,$dff09a     ; disable all interrupts (INTENA)
+        ; Take over the hardware - disable DMA
         move.w  #$7fff,$dff096     ; disable all DMA (DMACON)
 
         ; Enable Copper DMA only
@@ -35,7 +35,6 @@ start:
         move.l  #coplist,$dff080   ; COP1LC - Copper list pointer
         move.w  $dff088,d0         ; COP1JMP - start the Copper
 
-        ; Hang forever - Copper does all the work
 .loop:
         bra.s   .loop
 

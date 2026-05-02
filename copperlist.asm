@@ -48,7 +48,7 @@ Start:
 	moveq  #Chip,d1		;Ask for Chip-RAM
 	jsr    AllocMem(a6)	;Request Memory
 	move.l d0,CLadr		;Address of the RAM-area memory
-	beq.s  Ende		;Error -> end
+	beq.w  Ende		;Error -> end
 
 ;copy Copplerlist to CLadr
 	lea    CLstart,a0
@@ -121,12 +121,32 @@ GRname:	dc.b "graphics.library",0
 ;Copperlist
 
 CLstart:
-	dc.w   COLOR00,$0000	;Background colour to black
-	dc.w   $640f,$fffe	;On line 100 change to
-	dc.w   COLOR00,$0f00	;red
-	dc.w   $be0f,$fffe      ;On line 190 change to
-	dc.w   COLOR00,$0fb0	;gold
-	dc.w   $ffff,$fffe	;Impossible wait. End of Copperlist
+        ; Each pair: WAIT or MOVE
+        ; WAIT: $vvhh,$fffe  (wait for scanline vv)
+        ; MOVE: $01xx,$rgb   (write $rgb to register $dff0xx)
+
+        dc.w    $0107,$fffe        ; wait for line $01
+        dc.w    $0180,$0f00        ; COLOR00 = red
+
+        dc.w    $2007,$fffe        ; wait for line $20
+        dc.w    $0180,$0f60        ; COLOR00 = orange
+
+        dc.w    $4007,$fffe        ; wait for line $40
+        dc.w    $0180,$0ff0        ; COLOR00 = yellow
+
+        dc.w    $6007,$fffe        ; wait for line $60
+        dc.w    $0180,$00f0        ; COLOR00 = green
+
+        dc.w    $8007,$fffe        ; wait for line $80
+        dc.w    $0180,$00ff        ; COLOR00 = cyan
+
+        dc.w    $a007,$fffe        ; wait for line $a0
+        dc.w    $0180,$00f         ; COLOR00 = blue
+
+        dc.w    $c007,$fffe        ; wait for line $c0
+        dc.w    $0180,$f0f         ; COLOR00 = purple
+
+        dc.w    $ffff,$fffe        ; end of copper list
 
 CLend:
 

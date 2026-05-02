@@ -1,2 +1,5 @@
 gadf
+*.o
+*.exe
+*.adf
 .vscode/settings.json

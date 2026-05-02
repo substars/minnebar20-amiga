@@ -1,19 +1,19 @@
 FILE         ?= rainbow
-TRANSFER_DIR  = /mnt/c/Users/Public/Documents/Amiga Files/transfer/demos
-ADF_DIR       = /mnt/c/Users/Public/Documents/Amiga Files/demodisks
+AMIGA_DIR    ?= $(error AMIGA_DIR is not set)
+ADF_DIR      ?= $(error ADF_DIR is not set)
 
 .PHONY: build install adf install-adf clean
 
 build: $(FILE).exe
 
-%.exe: %.o
+%.exe: %.o # run the linker
 	vlink -b amigahunk -o $@ $<
 
-%.o: %.asm
+%.o: %.asm # run the Motorola assembler
 	vasmm68k_mot -Fhunk -nosym -o $@ $<
 
 install: build
-	cp $(FILE).exe "$(TRANSFER_DIR)"
+	cp $(FILE).exe "$(AMIGA_DIR)"
 
 adf: $(FILE).exe
 	./gadf -i $<
