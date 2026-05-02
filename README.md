@@ -57,10 +57,8 @@ sudo cp vlink /usr/local/bin/
 
 ### ADF tool — gadf
 
-`gadf` creates bootable Amiga Disk File images from an AmigaOS executable.
-
-https://github.com/sphair/gadf
-
+[gadf](https://github.com/sphair/gadf) creates bootable Amiga Disk File images from an AmigaOS executable.
+Install the executable in your path.
 
 ### make
 
@@ -105,10 +103,10 @@ make install-adf    # copies .adf to ADF_DIR (for disk swapping in emulator)
 
 Both variables must be set before running the install targets; `make` will error with a clear message if either is missing.
 
-### Clean
+### Clean Up
 
 ```sh
-make clean    # removes *.o *.exe *.adf
+make clean
 ```
 
 ## Running
