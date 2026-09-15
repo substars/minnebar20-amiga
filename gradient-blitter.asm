@@ -111,7 +111,9 @@ anim_offset:
 ; Color words (offset +6 in each 8-byte entry) are patched by the blitter
 ; each frame. Initial value $0000 = black until first blit fires.
 coplist:
-        dc.w    $3007,$fffe, $0180,$0000
+        ; WAIT until scanline #30 (48), and MOVE black to the COLOR00 register
+        ; blitter will patch in different colors after each copperlist run
+        dc.w    $3007,$fffe, $0180,$0000  
         dc.w    $3207,$fffe, $0180,$0000
         dc.w    $3407,$fffe, $0180,$0000
         dc.w    $3607,$fffe, $0180,$0000

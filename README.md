@@ -15,6 +15,7 @@ Here are some resources that I consulted to put this session together:
 - [68000 Assembly programming for the The Commodore Amiga (500)](https://www.chibiakumas.com/68000/amiga.php)
 - [Amiga Hardware Reference Manual](https://www.amigarealm.com/computing/nkb6e.htm)
 - [Meet the Copper](https://www.youtube.com/watch?v=fdVrh7RnS-0)
+- [Brute Force Colors!](https://arnaud-carre.github.io/2022-12-30-amiga-ham/)
 
 ## Demo Code
 
